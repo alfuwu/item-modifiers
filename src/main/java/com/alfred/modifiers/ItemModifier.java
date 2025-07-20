@@ -3,11 +3,7 @@ package com.alfred.modifiers;
 import net.minecraft.item.*;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
 import com.alfred.modifiers.Constants.ModifierType;
-import net.minecraft.util.Identifier;
 
 import java.util.Arrays;
 

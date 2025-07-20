@@ -54,6 +54,7 @@ public abstract class PlayerEntityMixin {
     private void modifyKnockback(LivingEntity instance, double strength, double x, double z) {
         instance.takeKnockback(updateKnockback(strength), x, z);
     }
+
     @Redirect(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;addVelocity(DDD)V"))
     private void modifyKnockback(Entity instance, double deltaX, double deltaY, double deltaZ) {
         instance.addVelocity(updateKnockback(deltaX), updateKnockback(deltaY), updateKnockback(deltaZ));

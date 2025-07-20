@@ -73,6 +73,7 @@ public abstract class ProjectileMixin {
             if (owner != null && ownerItems == null)
                 ownerItems = owner.getItemsEquipped();
         }
+
         @Inject(method = "onSpawnPacket", at = @At("RETURN")) // in case this was called without createSpawnPacket for some reason
         private void logOwnerEquipment(EntitySpawnS2CPacket packet, CallbackInfo ci) {
             if (owner != null && ownerItems == null)
@@ -139,6 +140,7 @@ public abstract class ProjectileMixin {
                         speed *= equippedItem.getNbt().getDouble(Constants.VELOCITY); // Minecraft does not like it when this value is high
             return speed;
         }
+
         @ModifyVariable(method = "setVelocity", at = @At("HEAD"), ordinal = 1, argsOnly = true)
         private float setDivergence(float divergence) { // this mixin isn't actually used in this mod, however it could be used to create a ranged weapon with custom NBT that has zero divergence, or maybe a wildly inaccurate bow instead
             if (ownerItems == null && ((PersistentProjectileEntity) (Object) this).getOwner() != null)
