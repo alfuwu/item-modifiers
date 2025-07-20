@@ -20,6 +20,7 @@ import net.minecraft.item.BowItem;
 import net.minecraft.item.CrossbowItem;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.text.Text;
+import net.minecraft.text.TranslatableText;
 import net.minecraft.util.Formatting;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -49,7 +50,7 @@ public abstract class ItemsMixin {
 		@ModifyReturnValue(method = "getName", at = @At("RETURN"))
 		private Text applyModifierToName(Text original) {
 			if (!this.hasCustomName() && this.hasNbt() && this.getNbt().contains(Constants.MODIFIER_NAME))
-				original = Text.translatable(this.getNbt().getString(Constants.MODIFIER_NAME)).append(Text.literal(" ")).append(original);
+				original = new TranslatableText(this.getNbt().getString(Constants.MODIFIER_NAME)).append(Text.of(" ")).append(original);
 			return original;
 		}
 
@@ -74,10 +75,10 @@ public abstract class ItemsMixin {
 				for (String nbtId : Constants.cleanedValues()) {
 					if (this.getNbt().contains(nbtId, 5) || this.getNbt().contains(nbtId, 6)) {
 						double value = (this.getNbt().getDouble(nbtId) * 100) - (Constants.modifierMapping(nbtId).equals("crit_chance") ? 0 : 100);
-						tooltip.add(Text.translatable(
+						tooltip.add(new TranslatableText(
 								"modifiers.values.%s".formatted(value < 0 ? "minus" : "plus"),
 								new DecimalFormat("#,###.##").format(value < 0 ? value * -1 : value),
-								Text.translatable("modifiers.constants.%s".formatted(Constants.modifierMapping(nbtId))).getString()
+								new TranslatableText("modifiers.constants.%s".formatted(Constants.modifierMapping(nbtId))).getString()
 						).formatted(Formatting.DARK_PURPLE));
 					}
 				}

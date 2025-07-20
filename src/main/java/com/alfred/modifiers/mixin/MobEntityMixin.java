@@ -12,7 +12,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.EntityAnimationS2CPacket;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.LocalDifficulty;
 import org.spongepowered.asm.mixin.Mixin;
@@ -54,7 +53,7 @@ public abstract class MobEntityMixin {
     }
 
     @Inject(method = "updateEnchantments", at = @At("RETURN"))
-    private void applyEquipmentModifiers(Random random, LocalDifficulty localDifficulty, CallbackInfo ci) {
+    private void applyEquipmentModifiers(LocalDifficulty localDifficulty, CallbackInfo ci) {
         for (ItemStack equippedItem : ((MobEntity) (Object) this).getItemsEquipped()) {
             if (Math.random() < (((MobEntity) (Object) this).getWorld().getDifficulty() == Difficulty.HARD ? ModifiersConfig.getInstance().hardModeMobModifierChance : ModifiersConfig.getInstance().mobModifierChance)) {
                 ItemModifier randomModifier = ItemModifierRegistry.getRandomModifier(equippedItem);
