@@ -19,24 +19,16 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BowItem;
 import net.minecraft.item.CrossbowItem;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtElement;
-import net.minecraft.nbt.NbtList;
-import net.minecraft.registry.Registries;
-import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
-import net.minecraft.util.Identifier;
-import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Item;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
@@ -57,7 +49,7 @@ public abstract class ItemsMixin {
 		@ModifyReturnValue(method = "getName", at = @At("RETURN"))
 		private Text applyModifierToName(Text original) {
 			if (!this.hasCustomName() && this.hasNbt() && this.getNbt().contains(Constants.MODIFIER_NAME))
-				original = Text.translatable(this.getNbt().getString(Constants.MODIFIER_NAME)).append(ScreenTexts.SPACE).append(original);
+				original = Text.translatable(this.getNbt().getString(Constants.MODIFIER_NAME)).append(Text.literal(" ")).append(original);
 			return original;
 		}
 

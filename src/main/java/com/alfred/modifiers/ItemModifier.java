@@ -2,7 +2,6 @@ package com.alfred.modifiers;
 
 import net.minecraft.item.*;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.Registries;
 import com.alfred.modifiers.Constants.ModifierType;
 
 import java.util.Arrays;
