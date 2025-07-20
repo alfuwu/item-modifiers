@@ -24,7 +24,7 @@ public abstract class PlayerEntityMixin {
                 if (equippedItem.hasNbt() && equippedItem.getNbt().contains(Constants.CRIT))
                     totalCritChance += equippedItem.getNbt().getDouble(Constants.CRIT);
             if (Math.random() < totalCritChance) {
-                instance.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, instance.getSoundCategory(), 1.0F, 1.0F);
+                instance.getEntityWorld().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, instance.getSoundCategory(), 1.0F, 1.0F);
                 player.addCritParticles(instance);
                 damage *= 1.5f;
             }

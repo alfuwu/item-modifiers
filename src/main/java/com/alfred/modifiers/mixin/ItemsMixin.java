@@ -19,24 +19,17 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BowItem;
 import net.minecraft.item.CrossbowItem;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtElement;
-import net.minecraft.nbt.NbtList;
-import net.minecraft.registry.Registries;
-import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
+import net.minecraft.text.TranslatableText;
 import net.minecraft.util.Formatting;
-import net.minecraft.util.Identifier;
-import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Item;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
@@ -57,7 +50,7 @@ public abstract class ItemsMixin {
 		@ModifyReturnValue(method = "getName", at = @At("RETURN"))
 		private Text applyModifierToName(Text original) {
 			if (!this.hasCustomName() && this.hasNbt() && this.getNbt().contains(Constants.MODIFIER_NAME))
-				original = Text.translatable(this.getNbt().getString(Constants.MODIFIER_NAME)).append(ScreenTexts.SPACE).append(original);
+				original = new TranslatableText(this.getNbt().getString(Constants.MODIFIER_NAME)).append(Text.of(" ")).append(original);
 			return original;
 		}
 
@@ -82,10 +75,10 @@ public abstract class ItemsMixin {
 				for (String nbtId : Constants.cleanedValues()) {
 					if (this.getNbt().contains(nbtId, 5) || this.getNbt().contains(nbtId, 6)) {
 						double value = (this.getNbt().getDouble(nbtId) * 100) - (Constants.modifierMapping(nbtId).equals("crit_chance") ? 0 : 100);
-						tooltip.add(Text.translatable(
+						tooltip.add(new TranslatableText(
 								"modifiers.values.%s".formatted(value < 0 ? "minus" : "plus"),
 								new DecimalFormat("#,###.##").format(value < 0 ? value * -1 : value),
-								Text.translatable("modifiers.constants.%s".formatted(Constants.modifierMapping(nbtId))).getString()
+								new TranslatableText("modifiers.constants.%s".formatted(Constants.modifierMapping(nbtId))).getString()
 						).formatted(Formatting.DARK_PURPLE));
 					}
 				}

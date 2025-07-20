@@ -12,8 +12,8 @@ import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtList;
+import net.minecraft.network.Packet;
 import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.EntityAnimationS2CPacket;
 import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
 import net.minecraft.server.world.ServerWorld;
@@ -85,8 +85,8 @@ public abstract class ProjectileMixin {
     public abstract static class PersistentProjectileEntityMixin extends ProjectileEntityMixin {
         @Unique
         private ServerWorld getServerWorld() {
-            if (!((PersistentProjectileEntity) (Object) this).getWorld().isClient)
-                return (ServerWorld) ((PersistentProjectileEntity) (Object) this).getWorld();
+            if (!((PersistentProjectileEntity) (Object) this).getEntityWorld().isClient)
+                return (ServerWorld) ((PersistentProjectileEntity) (Object) this).getEntityWorld();
             return null;
         }
 
@@ -109,7 +109,7 @@ public abstract class ProjectileMixin {
                         damage += equippedItem.getNbt().getDouble(Constants.PROJECTILE_DAMAGE);
                 }
                 if (Math.random() < totalCritChance) {
-                    instance.getWorld().playSound(null, instance.getX(), instance.getY(), instance.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, instance.getSoundCategory(), 1.0F, 1.0F);
+                    instance.getEntityWorld().playSound(null, instance.getX(), instance.getY(), instance.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, instance.getSoundCategory(), 1.0F, 1.0F);
                     addCritParticles(instance);
                     damage *= 1.5f;
                 }

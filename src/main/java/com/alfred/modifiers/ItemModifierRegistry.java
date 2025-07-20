@@ -31,6 +31,7 @@ public class ItemModifierRegistry {
             registerModifiers();
         return getRandomModifier(ModifierType.ITEM);
     }
+
     public static ItemModifier getRandomModifier(ItemStack itemStack) {
         if (!isRegistered)
             registerModifiers();
@@ -39,6 +40,7 @@ public class ItemModifierRegistry {
         ItemModifier[] array = modifiers.stream().filter(modifier -> modifier.canApplyModifier(itemStack)).toArray(ItemModifier[]::new);
         return array.length == 0 ? null : array[new Random().nextInt(array.length)];
     }
+
     public static ItemModifier getRandomModifier(ModifierType type) {
         if (!isRegistered)
             registerModifiers();

@@ -12,7 +12,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.EntityAnimationS2CPacket;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.LocalDifficulty;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,8 +25,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MobEntityMixin {
     @Unique
     private ServerWorld getServerWorld() {
-        if (!((MobEntity) (Object) this).getWorld().isClient)
-            return (ServerWorld) ((MobEntity) (Object) this).getWorld();
+        if (!((MobEntity) (Object) this).getEntityWorld().isClient)
+            return (ServerWorld) ((MobEntity) (Object) this).getEntityWorld();
         return null;
     }
 
@@ -45,7 +44,7 @@ public abstract class MobEntityMixin {
                 if (equippedItem.hasNbt() && equippedItem.getNbt().contains(Constants.CRIT))
                     totalCritChance += equippedItem.getNbt().getDouble(Constants.CRIT);
             if (Math.random() < totalCritChance) {
-                instance.getWorld().playSound(null, instance.getX(), instance.getY(), instance.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, instance.getSoundCategory(), 1.0F, 1.0F);
+                instance.getEntityWorld().playSound(null, instance.getX(), instance.getY(), instance.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, instance.getSoundCategory(), 1.0F, 1.0F);
                 addCritParticles(instance);
                 damage *= 1.5f;
             }
@@ -54,9 +53,9 @@ public abstract class MobEntityMixin {
     }
 
     @Inject(method = "updateEnchantments", at = @At("RETURN"))
-    private void applyEquipmentModifiers(Random random, LocalDifficulty localDifficulty, CallbackInfo ci) {
+    private void applyEquipmentModifiers(LocalDifficulty localDifficulty, CallbackInfo ci) {
         for (ItemStack equippedItem : ((MobEntity) (Object) this).getItemsEquipped()) {
-            if (Math.random() < (((MobEntity) (Object) this).getWorld().getDifficulty() == Difficulty.HARD ? ModifiersConfig.getInstance().hardModeMobModifierChance : ModifiersConfig.getInstance().mobModifierChance)) {
+            if (Math.random() < (((MobEntity) (Object) this).getEntityWorld().getDifficulty() == Difficulty.HARD ? ModifiersConfig.getInstance().hardModeMobModifierChance : ModifiersConfig.getInstance().mobModifierChance)) {
                 ItemModifier randomModifier = ItemModifierRegistry.getRandomModifier(equippedItem);
                 if (randomModifier != null)
                     randomModifier.applyModifier(equippedItem);

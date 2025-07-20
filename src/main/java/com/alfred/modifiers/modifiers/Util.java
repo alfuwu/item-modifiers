@@ -4,11 +4,6 @@ import com.alfred.modifiers.Constants;
 import com.alfred.modifiers.ItemModifier;
 import com.alfred.modifiers.ItemModifierRegistry;
 import com.alfred.modifiers.ModifiersConfig;
-import com.google.common.collect.Multimap;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.attribute.EntityAttribute;
-import net.minecraft.entity.attribute.EntityAttributeModifier;
-import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.RangedWeaponItem;
 

@@ -19,20 +19,16 @@
           "com.alfred.modifiers.ModifiersMod"
 		],
 		"client": [
-			"com.alfred.modifiers.ModifiersModClient"
+		  "com.alfred.modifiers.ModifiersModClient"
 		]
 	},
 	"mixins": [
-      "itemmodifiers.mixins.json",
-		{
-			"config": "itemmodifiers.client.mixins.json",
-			"environment": "client"
-		}
+      "itemmodifiers.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.14.0",
-		"minecraft": "~1.19.4",
+		"minecraft": "~1.17",
 		"java": ">=17",
-		"fabric-api": "*"
+		"fabric": "*"
 	}
 }
